@@ -1,0 +1,15 @@
+meetings:
+  - id: wg01
+    title: 金融審議会 保険制度ワーキング・グループ 第1回
+    date: 2026-10-01
+    docs:
+      - type: minutes
+        url: https://www.fsa.go.jp/singi/singi_kinyu/hokenseido_wg/gijiroku/20261001.html
+  - id: wg02
+    title: 金融審議会 保険制度ワーキング・グループ 第2回
+    date: 2026-10-30
+    docs:
+      - type: secretariat_material
+        url: https://www.fsa.go.jp/singi/singi_kinyu/hokenseido_wg/gijishidai/20261030/01.pdf
+      # 議事録は公表され次第追加
+index_url: https://www.fsa.go.jp/singi/singi_kinyu/hokenseido_wg/hokenseido_wg_index.html

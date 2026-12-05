@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/extraction.schema.json",
+  "title": "MeetingExtraction",
+  "type": "object",
+  "required": [
+    "meeting_id",
+    "meeting_date",
+    "model",
+    "prompt_version",
+    "decisions",
+    "actions",
+    "issues",
+    "risks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meeting_id": { "type": "string" },
+    "meeting_date": { "type": "string" },
+    "model": { "type": "string" },
+    "prompt_version": { "type": "string" },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "summary", "evidence", "speaker_role", "topic_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "summary": { "type": "string" },
+          "evidence": { "type": "string", "maxLength": 120 },
+          "speaker_role": {
+            "type": "string",
+            "enum": ["事務局", "委員", "座長", "オブザーバー", "不明"]
+          },
+          "topic_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "summary", "owner_role", "due", "evidence", "topic_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "summary": { "type": "string" },
+          "owner_role": { "type": "string" },
+          "due": { "type": ["string", "null"] },
+          "evidence": { "type": "string" },
+          "topic_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "summary", "evidence", "speaker_role", "topic_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "summary": { "type": "string" },
+          "evidence": { "type": "string" },
+          "speaker_role": { "type": "string" },
+          "topic_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "summary", "evidence", "severity", "topic_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "summary": { "type": "string" },
+          "evidence": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "topic_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
