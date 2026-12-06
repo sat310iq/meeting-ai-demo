@@ -36,7 +36,8 @@
           "topic_ids": {
             "type": "array",
             "items": { "type": "string" }
-          }
+          },
+          "evidence_unverified": { "type": "boolean" }
         }
       }
     },
@@ -55,7 +56,8 @@
           "topic_ids": {
             "type": "array",
             "items": { "type": "string" }
-          }
+          },
+          "evidence_unverified": { "type": "boolean" }
         }
       }
     },
@@ -73,7 +75,8 @@
           "topic_ids": {
             "type": "array",
             "items": { "type": "string" }
-          }
+          },
+          "evidence_unverified": { "type": "boolean" }
         }
       }
     },
@@ -94,7 +97,8 @@
           "topic_ids": {
             "type": "array",
             "items": { "type": "string" }
-          }
+          },
+          "evidence_unverified": { "type": "boolean" }
         }
       }
     }
